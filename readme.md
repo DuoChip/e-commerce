@@ -55,7 +55,7 @@ python -m pip install -r requirements.txt
 python -m jupyter lab
 ```
 
-Mở [notebooks/raw_eda.ipynb](notebooks/raw_eda.ipynb), chọn kernel `.venv` và **Run All**. Notebook này chỉ đọc `data/raw/data.csv` và có biểu đồ về missing values, giao dịch mua/hoàn, thời gian và quốc gia.
+Mở [notebooks/raw_eda.ipynb](notebooks/raw_eda.ipynb), chọn kernel `.venv` và **Run All**. Notebook này chỉ đọc `data/raw/data.csv`, hiển thị thời gian giao dịch đầu tiên/cuối cùng và có biểu đồ về missing values, giao dịch mua/hoàn, thời gian và quốc gia.
 
 ### 2. Chạy ETL và xem Excel
 
@@ -73,7 +73,7 @@ Với file nguồn hiện tại, kết quả kiểm tra là **406.789 dòng fact
 
 ### 3. Phân tích dữ liệu sau ETL
 
-Mở [notebooks/ecommerce_analysis.ipynb](notebooks/ecommerce_analysis.ipynb) trong JupyterLab và **Run All**. Notebook đọc 5 CSV và có biểu đồ doanh số theo tháng, top thị trường/sản phẩm, trạng thái khách và RFM. Tháng 12/2011 chỉ có dữ liệu đến ngày 09/12; không so sánh trực tiếp với tháng đủ ngày.
+Mở [notebooks/ecommerce_analysis.ipynb](notebooks/ecommerce_analysis.ipynb) trong JupyterLab và **Run All**. Notebook đọc 5 CSV, hiển thị thời gian giao dịch đầu tiên/cuối cùng cùng ngày snapshot RFM, rồi vẽ doanh số theo tháng, top thị trường/sản phẩm, trạng thái khách và RFM. Tháng 12/2011 chỉ có dữ liệu đến ngày 09/12; không so sánh trực tiếp với tháng đủ ngày.
 
 ### 4. Nạp SQL Server Docker
 
@@ -91,6 +91,15 @@ python src/load_sqlserver.py --replace
 ```
 
 Nếu container có tên khác hoặc ETL xuất sang thư mục khác, thêm `--container TEN_CONTAINER` và `--out /path/to/output`. Script tạo database/schema bằng [sql/star_schema.sql](sql/star_schema.sql), dùng `BULK INSERT` với file tạm trong container, kiểm tra 5 số dòng và net sales trước khi commit. Chạy [sql/analysis.sql](sql/analysis.sql) trong SQL Server để xem các truy vấn mẫu.
+
+Nếu công cụ SQL đang mở database `master`, kiểm tra bằng tên đầy đủ `database.schema.table`:
+
+```sql
+SELECT COUNT_BIG(*) AS fact_rows
+FROM [ecommerce].[ecommerce].[fact_transactions];
+```
+
+Với dữ liệu hiện tại, kết quả là `406789`. Trong cây database, tìm bảng dưới **Databases → ecommerce → Tables → ecommerce.fact_transactions** và refresh danh sách bảng nếu cần.
 
 ### 5. Kết nối Tableau
 

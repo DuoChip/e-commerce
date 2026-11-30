@@ -1,2 +1,2 @@
 Access Tableau Dashboard via   
-https://public.tableau.com/views/e-commerce-dashboard/Dashboard5?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link 
+https://public.tableau.com/app/profile/duoc.pham.dinh/viz/e-commerce-star-schema/Overview?publish=yes 
